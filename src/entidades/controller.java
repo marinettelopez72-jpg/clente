@@ -6,51 +6,28 @@ import javafx.scene.control.TextField;
 
 public class controller {
 
-    @FXML
-    private TextField txtUsuario;
-
-    @FXML
-    private TextArea txtRespuesta;
+    @FXML private TextField txtId;
+    @FXML private TextArea txtRespuesta;
 
     private cliente cliente = new cliente();
 
     @FXML
-    public void ingreso() {
-        operar("INGRESO");
-    }
-
-    @FXML
-    public void salidaAlmuerzo() {
-        operar("SALIDA_ALMUERZO");
-    }
-
-    @FXML
-    public void entradaAlmuerzo() {
-        operar("ENTRADA_ALMUERZO");
-    }
-
-    @FXML
-    public void salida() {
-        operar("SALIDA");
-    }
-
-    private void operar(String accion) {
+    public void buscar() {
 
         try {
 
-            String usuario = txtUsuario.getText();
+            int clave = Integer.parseInt(txtId.getText());
 
-            String res = cliente.enviar(
-                    "192.168.100.30",
+            String res = cliente.buscar(
+                    "172.29.23.170",
                     5000,
-                    usuario,
-                    accion
+                    clave
             );
 
             txtRespuesta.setText(res);
 
         } catch (Exception e) {
-            txtRespuesta.setText("Error");
+            txtRespuesta.setText("ID inválido");
         }
     }
 }

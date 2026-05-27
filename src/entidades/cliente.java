@@ -7,11 +7,11 @@ import java.net.Socket;
 
 public class cliente {
 
-    public String enviar(String IP, int puerto, String usuario, String accion) {
+    public String buscar(String ip, int puerto, int clave) {
 
         try {
 
-            Socket socket = new Socket(IP, puerto);
+            Socket socket = new Socket(ip, puerto);
 
             PrintWriter salida = new PrintWriter(
                     socket.getOutputStream(), true
@@ -21,15 +21,19 @@ public class cliente {
                     new InputStreamReader(socket.getInputStream())
             );
 
-            String datos = usuario + "," + accion;
+            salida.println("BUSCAR," + clave);
 
-            salida.println(datos);
+            StringBuilder sb = new StringBuilder();
 
-            String respuesta = entrada.readLine();
+            String linea;
+
+            while ((linea = entrada.readLine()) != null) {
+                sb.append(linea).append("\n");
+            }
 
             socket.close();
 
-            return respuesta;
+            return sb.toString();
 
         } catch (Exception e) {
             return "Error: " + e.getMessage();
